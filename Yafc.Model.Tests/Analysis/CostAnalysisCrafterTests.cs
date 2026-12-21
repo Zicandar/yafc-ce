@@ -212,7 +212,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_Mining_KeepsSpeed1_AndTheSmallestDrill() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.basic-solid.stone"];
+        Recipe mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.basic-solid.stone"];
 
         // The size of the 2-wide drill, at speed 1. The 5-wide drill is faster, but mining doesn't use its speed or its size.
         Assert.Equal((0.1f * 2 * 1.2f) + 0.02f, CostAnalysis.Instance.recipeCost[mining], 1e-3f);
