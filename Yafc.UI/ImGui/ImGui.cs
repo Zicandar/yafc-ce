@@ -96,7 +96,7 @@ public sealed partial class ImGui : IDisposable, IPanel {
     }
     public int actionParameter { get; private set; }
     private long nextRebuildTimer = long.MaxValue;
-    public float pixelsPerUnit { get => surface?.pixelsPerUnit ?? Window.UnitsToDips(1); }
+    public float pixelsPerUnit => surface?.pixelsPerUnit ?? Window.UnitsToDips(1);
 
     private readonly float scale = 1f;
     private readonly bool clip;
