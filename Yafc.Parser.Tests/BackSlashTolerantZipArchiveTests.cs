@@ -59,7 +59,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
     }
 
     internal static string ReadEntry(IZipEntry entry) {
-        using var reader = new StreamReader(entry.Open());
+        using StreamReader reader = new StreamReader(entry.Open());
         return reader.ReadToEnd();
     }
 
