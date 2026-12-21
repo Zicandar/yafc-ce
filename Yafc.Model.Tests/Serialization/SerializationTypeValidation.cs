@@ -133,7 +133,7 @@ public class SerializationTypeValidation {
 
                         Assert.True(ValueSerializerExists(iDictionary.GenericTypeArguments[0], out object serializer),
                             $"For the property {MakeTypeName(type)}.{property.Name}, IsKeySerializerSupported claims type {MakeTypeName(iDictionary.GenericTypeArguments[0])} is supported for dictionary keys, but ValueSerializer<>.CreateValueSerializer did not create a serializer.");
-                        MethodInfo getJsonProperty = serializer.GetType().GetMethod(nameof(ValueSerializer<string>.GetJsonProperty));
+                        MethodInfo getJsonProperty = serializer.GetType().GetMethod(nameof(ValueSerializer<>.GetJsonProperty));
                         // Dictionary keys must be serialized by an overridden ValueSerializer<T>.GetJsonProperty() method.
                         Assert.True(getJsonProperty != getJsonProperty.GetBaseDefinition(),
                             $"In {MakeTypeName(type)}.{property.Name}, the dictionary keys claim to be supported, but {MakeTypeName(serializer.GetType())} does not have an overridden {nameof(ValueSerializer<int>.GetJsonProperty)} method.");
