@@ -241,7 +241,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_AgriculturalTower_UsesItsPlots_AndTheWidthOfItsField() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var planting = (Recipe)Database.objectsByTypeName["Mechanics.plant.seed"];
+        Recipe planting = (Recipe)Database.objectsByTypeName["Mechanics.plant.seed"];
 
         // 48 trees grow at once, so each one takes 80 / 48 seconds. The 7 x 7 grid is 21 tiles wide. The recipe has one ingredient and
         // one product, which are both items.
