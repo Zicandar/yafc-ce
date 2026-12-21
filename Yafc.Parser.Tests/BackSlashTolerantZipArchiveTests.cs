@@ -5,7 +5,7 @@ namespace Yafc.Parser.Tests;
 
 public class BackslashTolerantZipArchiveTests : IDisposable {
     static BackslashTolerantZipArchiveTests() {
-        var ms = new MemoryStream();
+        MemoryStream ms = new MemoryStream();
         using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true)) {
             // clean entry
             var clean = archive.CreateEntry("mod/info.json");
