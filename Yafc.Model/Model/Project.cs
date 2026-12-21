@@ -216,7 +216,7 @@ public partial class Project : ModelObject {
 
         if (lastAutoSavedVersion != projectVersion) {
             autosaveIndex = (autosaveIndex % AutosaveRollingLimit) + 1;
-            var fileName = GenerateAutosavePath(attachedFileName, autosaveIndex);
+            string fileName = GenerateAutosavePath(attachedFileName, autosaveIndex);
 
             using (FileStream fs = new FileStream(fileName, FileMode.Create, FileAccess.Write)) {
                 Save(fs);
