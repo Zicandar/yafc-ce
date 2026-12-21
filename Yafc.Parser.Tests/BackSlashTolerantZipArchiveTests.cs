@@ -114,8 +114,10 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
             using (var s = archive.CreateEntry("mod/info.json").Open())
                 s.Write("first"u8);
             var dup = archive.CreateEntry("PLACEHOLDER");
-            using (var s = dup.Open())
+            using (var s = dup.Open()) {
                 s.Write("second"u8);
+            }
+
             RenameEntry(dup, "mod\\info.json");
         }
         ms.Position = 0;
