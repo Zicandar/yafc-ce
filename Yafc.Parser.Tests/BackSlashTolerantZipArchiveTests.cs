@@ -111,8 +111,10 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
     public void DuplicateEntryNames_AfterNormalization_KeepsFirstEntry() {
         MemoryStream ms = new MemoryStream();
         using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true)) {
-            using (var s = archive.CreateEntry("mod/info.json").Open())
+            using (var s = archive.CreateEntry("mod/info.json").Open()) {
                 s.Write("first"u8);
+            }
+
             var dup = archive.CreateEntry("PLACEHOLDER");
             using (var s = dup.Open()) {
                 s.Write("second"u8);
