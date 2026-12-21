@@ -62,7 +62,7 @@ public class UndoSystemTests {
 
     [Fact]
     public void ScheduledCommit_CompletesPendingBatch() {
-        var scheduler = new DeferredUndoBatchScheduler();
+        DeferredUndoBatchScheduler scheduler = new DeferredUndoBatchScheduler();
         Project project = new Project(scheduler);
 
         project.RecordUndo().yafcVersion = "scheduled";
