@@ -107,7 +107,7 @@ public static class BlueprintUtilities {
         bool includeFuel,
         BlueprintFormat format = BlueprintFormat.CompressedBase64) {
         // Sort buildings largest to smallest (by height then width) for better packing
-        var entities = recipies
+        List<RecipeRow> entities = recipies
             .Where(r => r.entity is not null && r.recipe is not null)
             .OrderByDescending(r => r.entity!.target.size)
             .ToList();
