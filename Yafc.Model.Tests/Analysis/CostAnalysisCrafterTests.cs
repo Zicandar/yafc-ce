@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 
@@ -253,7 +254,7 @@ public class CostAnalysisCrafterTests {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
 
         foreach (var analysis in new[] { CostAnalysis.Instance, CostAnalysis.InstanceAtMilestones }) {
-            var usedRecipes = Database.recipes.all.Where(r => analysis.flow[r] > 0f).ToList();
+            List<Recipe> usedRecipes = Database.recipes.all.Where(r => analysis.flow[r] > 0f).ToList();
 
             Assert.NotEmpty(usedRecipes);
             Assert.All(usedRecipes, r => Assert.Equal((r.name, 0f), (r.name, analysis.recipeWastePercentage[r])));
