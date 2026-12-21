@@ -22,7 +22,7 @@ internal sealed class BackslashTolerantZipEntry : IZipEntry {
 
 internal sealed class BackslashTolerantZipArchive : IZipArchive {
     private readonly ZipArchive _archive;
-    readonly Dictionary<string, BackslashTolerantZipEntry> _entries;
+    private readonly Dictionary<string, BackslashTolerantZipEntry> _entries;
 
     public BackslashTolerantZipArchive(Stream stream, bool leaveOpen = false) {
         // Nobody can dispose an archive whose constructor threw, so release the stream here when we own it.
