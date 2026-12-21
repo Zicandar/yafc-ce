@@ -145,7 +145,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
     [Fact]
     public void Dispose_ClosesUnderlyingStream_WhenLeaveOpenFalse() {
         var ms = new MemoryStream(TestZip.ToArray());
-        var archive = new BackslashTolerantZipArchive(ms, leaveOpen: false);
+        BackslashTolerantZipArchive archive = new BackslashTolerantZipArchive(ms, leaveOpen: false);
         archive.Dispose();
         Assert.Throws<ObjectDisposedException>(() => ms.ReadByte());
     }
