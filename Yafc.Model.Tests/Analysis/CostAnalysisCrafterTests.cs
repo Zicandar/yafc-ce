@@ -158,7 +158,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_IgnoresBuildingsBehindALockedMilestone_InBothCosts() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var milestoneAssembler = (EntityCrafter)Database.objectsByTypeName["Entity.a-milestone-assembler"];
+        EntityCrafter milestoneAssembler = (EntityCrafter)Database.objectsByTypeName["Entity.a-milestone-assembler"];
 
         Assert.True(milestoneAssembler.IsAccessible());
         Assert.False(milestoneAssembler.IsAccessibleWithCurrentMilestones());
