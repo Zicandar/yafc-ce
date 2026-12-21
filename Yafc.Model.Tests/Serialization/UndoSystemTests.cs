@@ -52,7 +52,7 @@ public class UndoSystemTests {
 
     [Fact]
     public void ImmediateScheduler_CanUndoFlushesAfterMutation() {
-        var project = new Project(new ImmediateUndoBatchScheduler());
+        Project project = new Project(new ImmediateUndoBatchScheduler());
 
         project.RecordUndo().yafcVersion = "immediate";
 
