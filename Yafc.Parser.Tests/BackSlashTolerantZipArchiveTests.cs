@@ -158,7 +158,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     [Fact]
     public void Entry_Name_IsAccessible() {
-        using var archive = new BackslashTolerantZipArchive(TestZip, leaveOpen: true);
+        using BackslashTolerantZipArchive archive = new BackslashTolerantZipArchive(TestZip, leaveOpen: true);
         var entry = archive.GetEntry("mod/info.json")!;
         Assert.Equal("info.json", entry.Name);
     }
