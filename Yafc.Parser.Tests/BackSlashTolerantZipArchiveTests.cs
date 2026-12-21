@@ -9,8 +9,9 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
         using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true)) {
             // clean entry
             var clean = archive.CreateEntry("mod/info.json");
-            using (var s = clean.Open())
+            using (var s = clean.Open()) {
                 s.Write("clean"u8);
+            }
             // dirty entry - using reflection to do rename to our testcase because ZipArchive normalizes FullName (unlike powershell's compress-archive)
             var dirty = archive.CreateEntry("PLACEHOLDER");
             using (var s = dirty.Open())
