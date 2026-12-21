@@ -77,7 +77,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     [Fact]
     public void Name_IsNormalized_ForBackslashEntryMadeOnUnix() {
-        var ms = new MemoryStream();
+        MemoryStream ms = new MemoryStream();
         using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true)) {
             var entry = archive.CreateEntry("PLACEHOLDER");
             RenameEntry(entry, "mod\\info.json");
