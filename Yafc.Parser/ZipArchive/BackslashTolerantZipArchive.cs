@@ -21,7 +21,7 @@ internal sealed class BackslashTolerantZipEntry : IZipEntry {
 }
 
 internal sealed class BackslashTolerantZipArchive : IZipArchive {
-    readonly ZipArchive _archive;
+    private readonly ZipArchive _archive;
     readonly Dictionary<string, BackslashTolerantZipEntry> _entries;
 
     public BackslashTolerantZipArchive(Stream stream, bool leaveOpen = false) {
