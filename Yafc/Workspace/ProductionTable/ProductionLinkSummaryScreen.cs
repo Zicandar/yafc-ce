@@ -96,7 +96,7 @@ public class ProductionLinkSummaryScreen : PseudoScreen, INavigationTarget, ICom
                 BuildFlow(gui, relTable, relTable.Sum(e => Math.Abs(e.flow)), false, color++);
             }
         }
-        if (otherLinks.Values.Any(e => e.Any())) {
+        if (otherLinks.Values.Any(e => e.Count != 0)) {
             gui.BuildText(LSs.LinkSummaryUnrelatedLinks, Font.productionTableHeader);
             foreach (var relTable in otherLinks.Values) {
                 BuildFlow(gui, relTable, relTable.Sum(e => Math.Abs(e.flow)), false, color++);
