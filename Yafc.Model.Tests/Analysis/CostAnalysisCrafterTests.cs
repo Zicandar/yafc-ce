@@ -221,7 +221,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_Mining_DoesNotApplyTheRarityPenaltyToTheFuel() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.rare-solid.ore"];
+        Recipe mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.rare-solid.ore"];
         var costs = CostAnalysis.Instance;
 
         // The drill burns one wood per ore. The penalty for mining rare ore applies to the rest of the cost, but not to that wood, since
