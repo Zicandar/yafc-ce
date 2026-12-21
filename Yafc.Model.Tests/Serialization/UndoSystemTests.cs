@@ -13,7 +13,7 @@ public class UndoSystemTests {
 
         try {
             Project first = new Project();
-            var second = new Project();
+            Project second = new Project();
             int firstChanges = 0;
             int secondChanges = 0;
             first.settings.changed += _ => firstChanges++;
