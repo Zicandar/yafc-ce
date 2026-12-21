@@ -152,7 +152,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     [Fact]
     public void GetEntry_MissingEntry_ReturnsNull() {
-        using var archive = new BackslashTolerantZipArchive(TestZip, leaveOpen: true);
+        using BackslashTolerantZipArchive archive = new BackslashTolerantZipArchive(TestZip, leaveOpen: true);
         Assert.Null(archive.GetEntry("nonexistent/file.lua"));
     }
 
