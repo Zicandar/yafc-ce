@@ -159,7 +159,7 @@ public class ProductionTableTests {
         ashConsumer.fixedBuildings = 0.01f;
         producer.builtBuildings = 0;
 
-        var error = await table.Solve(page);
+        string error = await table.Solve(page);
 
         Assert.True(producer.parameters.warningFlags.HasFlag(WarningFlags.OverproductionRequired));
         Assert.True(producer.parameters.warningFlags.HasFlag(WarningFlags.ExceedsBuiltCount));
