@@ -36,7 +36,7 @@ public class BlueprintUtilitiesTests {
     public void ExportConstantCombinators_WithEmptyGoodsAndRawJson_ReturnsEmptyBlueprint() {
         string blueprintString = BlueprintUtilities.ExportConstantCombinators(
             "empty",
-            Array.Empty<(IObjectWithQuality<Goods> item, int amount)>(),
+            [],
             BlueprintFormat.RawJson);
 
         AssertEmptyBlueprintJson(blueprintString, "empty");
