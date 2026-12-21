@@ -100,7 +100,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     [Fact]
     public void Constructor_InvalidZip_LeaveOpen_KeepsStreamOpen() {
-        var ms = new MemoryStream("not a zip"u8.ToArray());
+        MemoryStream ms = new MemoryStream("not a zip"u8.ToArray());
 
         Assert.Throws<InvalidDataException>(() => new BackslashTolerantZipArchive(ms, leaveOpen: true));
         ms.Position = 0; // throws if the stream was disposed
