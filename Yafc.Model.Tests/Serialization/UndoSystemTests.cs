@@ -12,7 +12,7 @@ public class UndoSystemTests {
         UndoSystem.DefaultScheduler = new ImmediateUndoBatchScheduler();
 
         try {
-            var first = new Project();
+            Project first = new Project();
             var second = new Project();
             int firstChanges = 0;
             int secondChanges = 0;
