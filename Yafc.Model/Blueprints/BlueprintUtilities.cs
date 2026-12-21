@@ -98,7 +98,7 @@ public static class BlueprintUtilities {
     private class LayoutResult {
         public int TotalWidth { get; set; }
         public int TotalHeight { get; set; }
-        public List<PlacedEntity> Placements { get; set; } = new();
+        public List<PlacedEntity> Placements { get; set; } = [];
     }
 
     public static string ExportRecipiesAsBlueprint(
