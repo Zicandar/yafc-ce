@@ -39,7 +39,7 @@ public class UndoSystemTests {
 
     [Fact]
     public void ImmediateScheduler_FlushCommitsAfterMutation() {
-        var project = new Project(new ImmediateUndoBatchScheduler());
+        Project project = new Project(new ImmediateUndoBatchScheduler());
         float changedValue = -1f;
         project.settings.changed += _ => changedValue = project.settings.miningProductivity;
 
