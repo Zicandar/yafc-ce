@@ -113,7 +113,7 @@ public partial class Project : ModelObject {
         static Project read(string path, ErrorCollector collector, bool useMostRecent) {
             Project? project;
 
-            var highestAutosaveIndex = 0;
+            int highestAutosaveIndex = 0;
 
             // Check whether there is an autosave that is saved at a later time than the current save.
             if (useMostRecent) {
