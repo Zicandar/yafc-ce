@@ -232,7 +232,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_Pumping_UsesTheFastestPump_WithItsSpeedAndSize() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var pumping = (Recipe)Database.objectsByTypeName["Mechanics.pump.water.water"];
+        Recipe pumping = (Recipe)Database.objectsByTypeName["Mechanics.pump.water.water"];
 
         // The big pump is 3 wide and twice as fast, so pumping 1200 water takes half a second. The small pump is 1 wide, but isn't used.
         Assert.Equal((0.1f * 0.5f * 3 * 1.2f) + (1200 * 0.0005f), CostAnalysis.Instance.recipeCost[pumping], 1e-3f);
