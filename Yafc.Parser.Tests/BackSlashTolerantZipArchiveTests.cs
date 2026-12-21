@@ -28,7 +28,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
     /**
     ZipArchiveEntry be sealed.
     **/
-    static void RenameEntry(ZipArchiveEntry entry, string newName) {
+    private static void RenameEntry(ZipArchiveEntry entry, string newName) {
         var nameField = typeof(ZipArchiveEntry).GetField(
             "_storedEntryName",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance
