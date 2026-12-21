@@ -71,7 +71,7 @@ internal partial class FactorioDataDeserializer {
 
         void tryReadCategories(object? maybeTable, Recipe recipe) {
             if (maybeTable is LuaTable categories) {
-                foreach (var category in categories.ArrayElements<string>()) {
+                foreach (string category in categories.ArrayElements<string>()) {
                     recipeCategories.Add(category, recipe);
                     if (category is "recycling" or "recycling-or-hand-crafting") {
                         recipe.specialType = FactorioObjectSpecialType.Recycling;
