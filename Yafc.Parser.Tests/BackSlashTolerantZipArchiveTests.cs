@@ -129,7 +129,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
     [Fact]
     public void FullName_IsNormalized() {
         TestZip.Position = 0;
-        using var archive = new BackslashTolerantZipArchive(TestZip, true);
+        using BackslashTolerantZipArchive archive = new BackslashTolerantZipArchive(TestZip, true);
 
         Assert.Contains(archive.Entries, e => e.FullName == "mod/info.json");
         Assert.DoesNotContain(archive.Entries, e => e.FullName.Contains('\\'));
