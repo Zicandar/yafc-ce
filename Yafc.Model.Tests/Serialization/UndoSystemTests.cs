@@ -81,7 +81,7 @@ public class UndoSystemTests {
 
     [Fact]
     public void FlushPendingChanges_InvalidatesPreviouslyScheduledCommit() {
-        var scheduler = new DeferredUndoBatchScheduler();
+        DeferredUndoBatchScheduler scheduler = new DeferredUndoBatchScheduler();
         Project project = new Project(scheduler);
 
         project.RecordUndo().yafcVersion = "flushed";
