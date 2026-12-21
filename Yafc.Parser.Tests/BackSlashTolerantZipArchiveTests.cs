@@ -65,7 +65,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
     }
 
     // ZipArchiveEntry.Name splits on '\' only for entries made on Windows, so mark the entry as made on Unix (3 in the zip spec).
-    static void MarkMadeOnUnix(ZipArchiveEntry entry) {
+    private static void MarkMadeOnUnix(ZipArchiveEntry entry) {
         var platformField = typeof(ZipArchiveEntry).GetField(
             "_versionMadeByPlatform",
             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance
