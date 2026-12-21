@@ -408,7 +408,7 @@ internal partial class FactorioDataDeserializer {
                 // iconSize * icon.scale, or iconSize (iconSize is now const int cachedIconSize = 32).
                 // Presumably the scaling factor had a purpose, but I can't find it. Py and Vanilla objects (e.g. Recipe.Moss-1 and
                 // Entity.lane-splitter) draw correctly after removing the scaling factor.
-                targetRect.x = targetRect.x + MathUtils.Round(icon.x);
+                targetRect.x += MathUtils.Round(icon.x);
             }
 
             if (icon.y != 0) {
