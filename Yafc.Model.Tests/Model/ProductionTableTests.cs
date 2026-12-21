@@ -123,7 +123,7 @@ public class ProductionTableTests {
         ProductionLink recoveryLink = Assert.Single(table.links, link => link.goods == recoveryGoods);
         recoveryLink.amount = 1f;
 
-        var error = await table.Solve(page);
+        string error = await table.Solve(page);
 
         Assert.NotNull(error);
         Assert.Equal(1, switcher.backgroundSwitches);
