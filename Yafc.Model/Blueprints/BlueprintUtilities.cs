@@ -61,7 +61,7 @@ public static class BlueprintUtilities {
             BlueprintEntity entity = new BlueprintEntity { index = i + 1, position = { x = (i * chest.size) + offset, y = 0 }, name = chest.name };
             blueprint.blueprint.entities.Add(entity);
 
-            var section = new BlueprintRequestFilterSection {
+            BlueprintRequestFilterSection section = new BlueprintRequestFilterSection {
                 index = 1,
             };
 
