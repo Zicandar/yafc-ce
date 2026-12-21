@@ -109,10 +109,9 @@ public class ShoppingListScreen : PseudoScreen {
         belts = Database.entities.all
             .Where(e => e.factorioType is "transport-belt" or "underground-belt" or "splitter" or "loader" or "loader-1x1" && e.heatingPower > 0)
             .ToList();
-        other = Database.entities.all
+        other = [.. Database.entities.all
             .Except(Database.allInserters).Except(pipes).Except(belts)
-            .Where(e => e is not EntityCrafter && e.heatingPower > 0)
-            .ToList();
+            .Where(e => e is not EntityCrafter && e.heatingPower > 0)];
     }
 
     private static readonly (LocalizableString0, LocalizableString0?)[] displayStateOptionKeys = [
