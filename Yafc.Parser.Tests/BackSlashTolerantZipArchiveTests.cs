@@ -92,7 +92,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     [Fact]
     public void Constructor_InvalidZip_DisposesStream() {
-        var ms = new MemoryStream("not a zip"u8.ToArray());
+        MemoryStream ms = new MemoryStream("not a zip"u8.ToArray());
 
         Assert.Throws<InvalidDataException>(() => new BackslashTolerantZipArchive(ms));
         Assert.Throws<ObjectDisposedException>(() => ms.ReadByte());
