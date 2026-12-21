@@ -137,7 +137,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     [Fact]
     public void GetEntry_NormalizesArgument() {
-        using var archive = new BackslashTolerantZipArchive(TestZip, true);
+        using BackslashTolerantZipArchive archive = new BackslashTolerantZipArchive(TestZip, true);
         Assert.NotNull(archive.GetEntry("mod/info.json"));
         Assert.NotNull(archive.GetEntry("mod\\info.json"));
     }
