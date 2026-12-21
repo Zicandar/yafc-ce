@@ -85,7 +85,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
         }
         ms.Position = 0;
 
-        using var zip = new BackslashTolerantZipArchive(ms);
+        using BackslashTolerantZipArchive zip = new BackslashTolerantZipArchive(ms);
 
         Assert.Equal("info.json", zip.GetEntry("mod/info.json")!.Name);
     }
