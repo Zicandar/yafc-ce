@@ -123,7 +123,7 @@ public static class BlueprintUtilities {
 
         for (int tryWidth = sideLengthEstimate; tryWidth < sideLengthEstimate * 2; tryWidth++) {
             int x = 0, y = 0, rowHeight = 0;
-            List<PlacedEntity> placed = new();
+            List<PlacedEntity> placed = [];
 
             foreach (var b in entities) {
                 if (x + b.entity!.target.width > tryWidth) {
