@@ -104,8 +104,7 @@ public class ShoppingListScreen : PseudoScreen {
         totalBuildings = buildings;
         totalModules = modules;
 
-        pipes = Database.entities.all.Where(e => e.factorioType is "pipe" or "pipe-to-ground" or "storage-tank" or "pump" && e.heatingPower > 0)
-            .ToList();
+        pipes = [.. Database.entities.all.Where(e => e.factorioType is "pipe" or "pipe-to-ground" or "storage-tank" or "pump" && e.heatingPower > 0)];
         belts = [.. Database.entities.all.Where(e => e.factorioType is "transport-belt" or "underground-belt" or "splitter" or "loader" or "loader-1x1" && e.heatingPower > 0)];
         other = [.. Database.entities.all
             .Except(Database.allInserters).Except(pipes).Except(belts)
