@@ -412,7 +412,7 @@ internal partial class FactorioDataDeserializer {
             }
 
             if (icon.y != 0) {
-                targetRect.y = targetRect.y + MathUtils.Round(icon.y);
+                targetRect.y += MathUtils.Round(icon.y);
             }
 
             SDL.SDL_Rect srcRect = new SDL.SDL_Rect {
