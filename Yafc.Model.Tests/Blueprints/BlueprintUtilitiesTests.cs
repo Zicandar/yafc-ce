@@ -26,7 +26,7 @@ public class BlueprintUtilitiesTests {
 
         string blueprintString = BlueprintUtilities.ExportRequesterChests(
             "empty",
-            Array.Empty<(IObjectWithQuality<Item> item, int amount)>(),
+            [],
             chest);
 
         AssertEmptyBlueprint(blueprintString, "empty");
