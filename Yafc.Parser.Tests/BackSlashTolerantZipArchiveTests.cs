@@ -51,8 +51,10 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
         MemoryStream ms = new MemoryStream();
         using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true)) {
             archive.CreateEntry("mod/graphics/");
-            using (var s = archive.CreateEntry("mod/info.json").Open())
+            using (var s = archive.CreateEntry("mod/info.json").Open()) {
                 s.Write("first"u8);
+            }
+
             archive.CreateEntry("mod/graphics/");
             using (var s = archive.CreateEntry("mod/info.json").Open()) {
                 s.Write("second"u8);
