@@ -84,7 +84,7 @@ public class ProductionLinkSummaryScreen : PseudoScreen, INavigationTarget, ICom
         }
         int color = 1;
         gui.spacing = 0.75f;
-        if (childLinks.Values.Any(e => e.Any())) {
+        if (childLinks.Values.Any(e => e.Count != 0)) {
             gui.BuildText(LSs.LinkSummaryChildLinks, Font.productionTableHeader);
             foreach (var relTable in childLinks.Values) {
                 BuildFlow(gui, relTable, relTable.Sum(e => Math.Abs(e.flow)), false, color++);
