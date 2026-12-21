@@ -46,7 +46,7 @@ public class ProjectPage : ModelObject<Project> {
     }
 
     public void SetInactive() {
-        this.active = false;
+        active = false;
     }
 
     public void SetToRecalculate() {
