@@ -62,7 +62,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_DrillsWithDifferentFuels_PayTheFlatPrice() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.shared-solid.shared-ore"];
+        Recipe mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.shared-solid.shared-ore"];
         RecipeCostBreakdown breakdown = CostAnalysis.Instance.recipeCostBreakdown[mining];
 
         // One drill burns peat or nuggets, the other only nuggets. Nuggets are the only fuel that both burn, but they aren't treated as a
