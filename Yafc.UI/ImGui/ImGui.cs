@@ -78,7 +78,7 @@ public sealed partial class ImGui : IDisposable, IPanel {
 
     public readonly GuiBuilder? guiBuilder;
     private DrawingSurface? surface { get; set; }
-    public Window? window { get => surface?.window; }
+    public Window? window => surface?.window;
     public ImGui? parent { get; private set; }
     IPanel? IPanel.Parent => parent;
     private bool rebuildRequested = true;
