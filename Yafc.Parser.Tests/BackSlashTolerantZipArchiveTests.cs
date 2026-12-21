@@ -45,7 +45,7 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
 
     // A zip that lists a folder and a file twice, with different contents for the two copies of the file.
     internal static MemoryStream CreateDuplicateEntriesZip() {
-        var ms = new MemoryStream();
+        MemoryStream ms = new MemoryStream();
         using (ZipArchive archive = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true)) {
             archive.CreateEntry("mod/graphics/");
             using (var s = archive.CreateEntry("mod/info.json").Open())
