@@ -48,7 +48,7 @@ public class CostAnalysisCrafterTests {
     [Fact]
     public void CostAnalysis_MultiFuelDrill_ComparesTheFuelWithTheFlatPriceAndThePenalty() {
         _ = LuaDependentTestHelper.GetProjectForLua("Yafc.Model.Tests.Analysis.CostAnalysisCrafterTests.lua");
-        var mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.choice-solid.choice-ore"];
+        Recipe mining = (Recipe)Database.objectsByTypeName["Mechanics.mining.choice-solid.choice-ore"];
         RecipeCostBreakdown breakdown = CostAnalysis.Instance.recipeCostBreakdown[mining];
         float cheapestFuel = MathF.Min(CostAnalysis.Instance.cost[GetItem("wood")], CostAnalysis.Instance.cost[GetItem("peat")]) / 2;
 
