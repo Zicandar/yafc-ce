@@ -127,7 +127,7 @@ public class UndoSystemTests {
 
     [Fact]
     public void VisualOnlyChange_WithoutPendingChanges_IsMergedIntoPreviousBatch() {
-        var project = new Project(new ImmediateUndoBatchScheduler());
+        Project project = new Project(new ImmediateUndoBatchScheduler());
         project.settings.RecordUndo().miningProductivity = 1f;
         project.undo.FlushPendingChanges();
 
