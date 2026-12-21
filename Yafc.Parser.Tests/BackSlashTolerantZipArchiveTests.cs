@@ -14,8 +14,10 @@ public class BackslashTolerantZipArchiveTests : IDisposable {
             }
             // dirty entry - using reflection to do rename to our testcase because ZipArchive normalizes FullName (unlike powershell's compress-archive)
             var dirty = archive.CreateEntry("PLACEHOLDER");
-            using (var s = dirty.Open())
+            using (var s = dirty.Open()) {
                 s.Write("dirty"u8);
+            }
+
             RenameEntry(dirty, "asecretfolder\\info.json");
         }
         ms.Position = 0;
