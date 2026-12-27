@@ -52,127 +52,127 @@ public static class RenderingUtils {
         SDL.SDL_Color[] colors = new SDL.SDL_Color[(int)maxEnumValue + 1];
 
         // Local helper function to set colors cleanly
-        void addColor(SchemeColor schemeColor, SDL.SDL_Color color) => colors[(int)schemeColor] = color;
+        void setColor(SchemeColor schemeColor, SDL.SDL_Color color) => colors[(int)schemeColor] = color;
 
         // Special colors (SchemeColor.None through SchemeColor.Reserved1)
-        addColor(SchemeColor.None, default);
-        addColor(SchemeColor.TextSelection, new SDL.SDL_Color { b = 255, g = 128, a = 60 });
-        addColor(SchemeColor.Link, ColorFromHex(0x0645AD));
-        addColor(SchemeColor.Reserved1, ColorFromHex(0x1b5e20));
+        setColor(SchemeColor.None, default);
+        setColor(SchemeColor.TextSelection, new SDL.SDL_Color { b = 255, g = 128, a = 60 });
+        setColor(SchemeColor.Link, ColorFromHex(0x0645AD));
+        setColor(SchemeColor.Reserved1, ColorFromHex(0x1b5e20));
 
         // Pure colors (always the same regardless of theme)
-        addColor(SchemeColor.PureBackground, White);
-        addColor(SchemeColor.PureForeground, Black);
-        addColor(SchemeColor.Source, White);
-        addColor(SchemeColor.SourceFaint, WhiteTransparent);
+        setColor(SchemeColor.PureBackground, White);
+        setColor(SchemeColor.PureForeground, Black);
+        setColor(SchemeColor.Source, White);
+        setColor(SchemeColor.SourceFaint, WhiteTransparent);
 
         // Background group - main UI background colors
-        addColor(SchemeColor.Background, ColorFromHex(0xf4f4f4));        // Light grey background
-        addColor(SchemeColor.BackgroundAlt, White);                      // White alternative
-        addColor(SchemeColor.BackgroundText, Black);                     // Black text on background
-        addColor(SchemeColor.BackgroundTextFaint, BlackTransparent);     // Faded black text
-        addColor(SchemeColor.BackgroundIcon, Black);                     // Black icons on background
-        addColor(SchemeColor.BackgroundIconAlt, ColorFromHex(0x666666)); // Grey icons on background
+        setColor(SchemeColor.Background, ColorFromHex(0xf4f4f4));        // Light grey background
+        setColor(SchemeColor.BackgroundAlt, White);                      // White alternative
+        setColor(SchemeColor.BackgroundText, Black);                     // Black text on background
+        setColor(SchemeColor.BackgroundTextFaint, BlackTransparent);     // Faded black text
+        setColor(SchemeColor.BackgroundIcon, Black);                     // Black icons on background
+        setColor(SchemeColor.BackgroundIconAlt, ColorFromHex(0x666666)); // Grey icons on background
 
         // Primary group - main accent colors (cyan/teal)
-        addColor(SchemeColor.Primary, ColorFromHex(0x26c6da));           // Light cyan
-        addColor(SchemeColor.PrimaryAlt, ColorFromHex(0x0095a8));        // Darker cyan
-        addColor(SchemeColor.PrimaryText, Black);                        // Black text on primary
-        addColor(SchemeColor.PrimaryTextFaint, BlackTransparent);        // Faded black text
-        addColor(SchemeColor.PrimaryIcon, ColorFromHex(0x26c6da));       // Cyan icons
-        addColor(SchemeColor.PrimaryIconAlt, ColorFromHex(0x0095a8));    // Darker cyan icons
+        setColor(SchemeColor.Primary, ColorFromHex(0x26c6da));           // Light cyan
+        setColor(SchemeColor.PrimaryAlt, ColorFromHex(0x0095a8));        // Darker cyan
+        setColor(SchemeColor.PrimaryText, Black);                        // Black text on primary
+        setColor(SchemeColor.PrimaryTextFaint, BlackTransparent);        // Faded black text
+        setColor(SchemeColor.PrimaryIcon, ColorFromHex(0x26c6da));       // Cyan icons
+        setColor(SchemeColor.PrimaryIconAlt, ColorFromHex(0x0095a8));    // Darker cyan icons
 
         // Secondary group - warning/attention colors (orange)
-        addColor(SchemeColor.Secondary, ColorFromHex(0xff9800));         // Orange - used for solver issues
-        addColor(SchemeColor.SecondaryAlt, ColorFromHex(0xc66900));      // Darker orange
-        addColor(SchemeColor.SecondaryText, Black);                      // Black text on secondary
-        addColor(SchemeColor.SecondaryTextFaint, BlackTransparent);      // Faded black text
-        addColor(SchemeColor.SecondaryIcon, ColorFromHex(0xff9800));     // Orange icons
-        addColor(SchemeColor.SecondaryIconAlt, ColorFromHex(0xc66900));  // Darker orange icons
+        setColor(SchemeColor.Secondary, ColorFromHex(0xff9800));         // Orange - used for solver issues
+        setColor(SchemeColor.SecondaryAlt, ColorFromHex(0xc66900));      // Darker orange
+        setColor(SchemeColor.SecondaryText, Black);                      // Black text on secondary
+        setColor(SchemeColor.SecondaryTextFaint, BlackTransparent);      // Faded black text
+        setColor(SchemeColor.SecondaryIcon, ColorFromHex(0xff9800));     // Orange icons
+        setColor(SchemeColor.SecondaryIconAlt, ColorFromHex(0xc66900));  // Darker orange icons
 
         // Error group - critical error colors (red)
-        addColor(SchemeColor.Error, ColorFromHex(0xbf360c));             // Bright red - critical issues
-        addColor(SchemeColor.ErrorAlt, ColorFromHex(0x870000));          // Dark red - deadlock/overproduction
-        addColor(SchemeColor.ErrorText, White);                          // White text on error
-        addColor(SchemeColor.ErrorTextFaint, WhiteTransparent);          // Faded white text
-        addColor(SchemeColor.ErrorIcon, ColorFromHex(0xf44336));         // Bright red icons
-        addColor(SchemeColor.ErrorIconAlt, ColorFromHex(0xd32f2f));      // Darker red icons
+        setColor(SchemeColor.Error, ColorFromHex(0xbf360c));             // Bright red - critical issues
+        setColor(SchemeColor.ErrorAlt, ColorFromHex(0x870000));          // Dark red - deadlock/overproduction
+        setColor(SchemeColor.ErrorText, White);                          // White text on error
+        setColor(SchemeColor.ErrorTextFaint, WhiteTransparent);          // Faded white text
+        setColor(SchemeColor.ErrorIcon, ColorFromHex(0xf44336));         // Bright red icons
+        setColor(SchemeColor.ErrorIconAlt, ColorFromHex(0xd32f2f));      // Darker red icons
 
         // Grey group - neutral/disabled colors
-        addColor(SchemeColor.Grey, ColorFromHex(0xe4e4e4));              // Light grey
-        addColor(SchemeColor.GreyAlt, ColorFromHex(0xc4c4c4));           // Medium grey
-        addColor(SchemeColor.GreyText, Black);                           // Black text on grey
-        addColor(SchemeColor.GreyTextFaint, BlackTransparent);           // Faded black text
-        addColor(SchemeColor.GreyIcon, ColorFromHex(0x757575));          // Medium grey icons
-        addColor(SchemeColor.GreyIconAlt, ColorFromHex(0x616161));       // Darker grey icons
+        setColor(SchemeColor.Grey, ColorFromHex(0xe4e4e4));              // Light grey
+        setColor(SchemeColor.GreyAlt, ColorFromHex(0xc4c4c4));           // Medium grey
+        setColor(SchemeColor.GreyText, Black);                           // Black text on grey
+        setColor(SchemeColor.GreyTextFaint, BlackTransparent);           // Faded black text
+        setColor(SchemeColor.GreyIcon, ColorFromHex(0x757575));          // Medium grey icons
+        setColor(SchemeColor.GreyIconAlt, ColorFromHex(0x616161));       // Darker grey icons
 
         // Magenta group - overproduction indication
-        addColor(SchemeColor.Magenta, ColorFromHex(0xbd33a4));           // Magenta - overproduction
-        addColor(SchemeColor.MagentaAlt, ColorFromHex(0x8b008b));        // Dark magenta
-        addColor(SchemeColor.MagentaText, Black);                        // Black text on magenta
-        addColor(SchemeColor.MagentaTextFaint, BlackTransparent);        // Faded black text
-        addColor(SchemeColor.MagentaIcon, ColorFromHex(0xe91e63));       // Bright magenta icons
-        addColor(SchemeColor.MagentaIconAlt, ColorFromHex(0xc2185b));    // Darker magenta icons
+        setColor(SchemeColor.Magenta, ColorFromHex(0xbd33a4));           // Magenta - overproduction
+        setColor(SchemeColor.MagentaAlt, ColorFromHex(0x8b008b));        // Dark magenta
+        setColor(SchemeColor.MagentaText, Black);                        // Black text on magenta
+        setColor(SchemeColor.MagentaTextFaint, BlackTransparent);        // Faded black text
+        setColor(SchemeColor.MagentaIcon, ColorFromHex(0xe91e63));       // Bright magenta icons
+        setColor(SchemeColor.MagentaIconAlt, ColorFromHex(0xc2185b));    // Darker magenta icons
 
         // Green group - success/positive colors
-        addColor(SchemeColor.Green, ColorFromHex(0x6abf69));             // Light green
-        addColor(SchemeColor.GreenAlt, ColorFromHex(0x388e3c));          // Dark green
-        addColor(SchemeColor.GreenText, Black);                          // Black text on green
-        addColor(SchemeColor.GreenTextFaint, BlackTransparent);          // Faded black text
-        addColor(SchemeColor.GreenIcon, ColorFromHex(0x4caf50));         // Bright green for icons
-        addColor(SchemeColor.GreenIconAlt, ColorFromHex(0x388e3c));      // Darker green for icons
+        setColor(SchemeColor.Green, ColorFromHex(0x6abf69));             // Light green
+        setColor(SchemeColor.GreenAlt, ColorFromHex(0x388e3c));          // Dark green
+        setColor(SchemeColor.GreenText, Black);                          // Black text on green
+        setColor(SchemeColor.GreenTextFaint, BlackTransparent);          // Faded black text
+        setColor(SchemeColor.GreenIcon, ColorFromHex(0x4caf50));         // Bright green for icons
+        setColor(SchemeColor.GreenIconAlt, ColorFromHex(0x388e3c));      // Darker green for icons
 
         // Warning group - for warning icons like "!" triangle
-        addColor(SchemeColor.Warning, ColorFromHex(0xff9800));           // Orange background for warnings
-        addColor(SchemeColor.WarningAlt, ColorFromHex(0xc66900));        // Darker orange
-        addColor(SchemeColor.WarningText, Black);                        // Black text on warning
-        addColor(SchemeColor.WarningTextFaint, BlackTransparent);        // Faded black text
-        addColor(SchemeColor.WarningIcon, ColorFromHex(0xff9800));       // Bright orange for warning icons
-        addColor(SchemeColor.WarningIconAlt, ColorFromHex(0xf57c00));    // Darker orange for warning icons
+        setColor(SchemeColor.Warning, ColorFromHex(0xff9800));           // Orange background for warnings
+        setColor(SchemeColor.WarningAlt, ColorFromHex(0xc66900));        // Darker orange
+        setColor(SchemeColor.WarningText, Black);                        // Black text on warning
+        setColor(SchemeColor.WarningTextFaint, BlackTransparent);        // Faded black text
+        setColor(SchemeColor.WarningIcon, ColorFromHex(0xff9800));       // Bright orange for warning icons
+        setColor(SchemeColor.WarningIconAlt, ColorFromHex(0xf57c00));    // Darker orange for warning icons
 
         // Tagged row colors - for row highlighting/categorization
         // Green tag
-        addColor(SchemeColor.TagColorGreen, ColorFromHex(0xe8ffe8));
-        addColor(SchemeColor.TagColorGreenAlt, ColorFromHex(0xefffef));
-        addColor(SchemeColor.TagColorGreenText, ColorFromHex(0x56ad65));
-        addColor(SchemeColor.TagColorGreenTextFaint, ColorFromHex(0x0));
-        addColor(SchemeColor.TagColorGreenIcon, ColorFromHex(0x4caf50));        // Bright green for icons
-        addColor(SchemeColor.TagColorGreenIconAlt, ColorFromHex(0x388e3c));     // Darker green for icons
+        setColor(SchemeColor.TagColorGreen, ColorFromHex(0xe8ffe8));
+        setColor(SchemeColor.TagColorGreenAlt, ColorFromHex(0xefffef));
+        setColor(SchemeColor.TagColorGreenText, ColorFromHex(0x56ad65));
+        setColor(SchemeColor.TagColorGreenTextFaint, ColorFromHex(0x0));
+        setColor(SchemeColor.TagColorGreenIcon, ColorFromHex(0x4caf50));        // Bright green for icons
+        setColor(SchemeColor.TagColorGreenIconAlt, ColorFromHex(0x388e3c));     // Darker green for icons
 
         // Yellow tag
-        addColor(SchemeColor.TagColorYellow, ColorFromHex(0xffffe8));
-        addColor(SchemeColor.TagColorYellowAlt, ColorFromHex(0xffffef));
-        addColor(SchemeColor.TagColorYellowText, ColorFromHex(0x8c8756));
-        addColor(SchemeColor.TagColorYellowTextFaint, ColorFromHex(0x0));
-        addColor(SchemeColor.TagColorYellowIcon, ColorFromHex(0xffeb3b));       // Bright yellow for icons
-        addColor(SchemeColor.TagColorYellowIconAlt, ColorFromHex(0xfbc02d));    // Darker yellow for icons
+        setColor(SchemeColor.TagColorYellow, ColorFromHex(0xffffe8));
+        setColor(SchemeColor.TagColorYellowAlt, ColorFromHex(0xffffef));
+        setColor(SchemeColor.TagColorYellowText, ColorFromHex(0x8c8756));
+        setColor(SchemeColor.TagColorYellowTextFaint, ColorFromHex(0x0));
+        setColor(SchemeColor.TagColorYellowIcon, ColorFromHex(0xffeb3b));       // Bright yellow for icons
+        setColor(SchemeColor.TagColorYellowIconAlt, ColorFromHex(0xfbc02d));    // Darker yellow for icons
 
         // Red tag
-        addColor(SchemeColor.TagColorRed, ColorFromHex(0xffe8e8));
-        addColor(SchemeColor.TagColorRedAlt, ColorFromHex(0xffefef));
-        addColor(SchemeColor.TagColorRedText, ColorFromHex(0xaa5555));
-        addColor(SchemeColor.TagColorRedTextFaint, ColorFromHex(0x0));
-        addColor(SchemeColor.TagColorRedIcon, ColorFromHex(0xf44336));          // Bright red for icons
-        addColor(SchemeColor.TagColorRedIconAlt, ColorFromHex(0xd32f2f));       // Darker red for icons
+        setColor(SchemeColor.TagColorRed, ColorFromHex(0xffe8e8));
+        setColor(SchemeColor.TagColorRedAlt, ColorFromHex(0xffefef));
+        setColor(SchemeColor.TagColorRedText, ColorFromHex(0xaa5555));
+        setColor(SchemeColor.TagColorRedTextFaint, ColorFromHex(0x0));
+        setColor(SchemeColor.TagColorRedIcon, ColorFromHex(0xf44336));          // Bright red for icons
+        setColor(SchemeColor.TagColorRedIconAlt, ColorFromHex(0xd32f2f));       // Darker red for icons
 
         // Blue tag
-        addColor(SchemeColor.TagColorBlue, ColorFromHex(0xe8efff));
-        addColor(SchemeColor.TagColorBlueAlt, ColorFromHex(0xeff4ff));
-        addColor(SchemeColor.TagColorBlueText, ColorFromHex(0x526ea5));
-        addColor(SchemeColor.TagColorBlueTextFaint, ColorFromHex(0x0));
-        addColor(SchemeColor.TagColorBlueIcon, ColorFromHex(0x2196f3));         // Bright blue for icons
-        addColor(SchemeColor.TagColorBlueIconAlt, ColorFromHex(0x1976d2));      // Darker blue for icons
+        setColor(SchemeColor.TagColorBlue, ColorFromHex(0xe8efff));
+        setColor(SchemeColor.TagColorBlueAlt, ColorFromHex(0xeff4ff));
+        setColor(SchemeColor.TagColorBlueText, ColorFromHex(0x526ea5));
+        setColor(SchemeColor.TagColorBlueTextFaint, ColorFromHex(0x0));
+        setColor(SchemeColor.TagColorBlueIcon, ColorFromHex(0x2196f3));         // Bright blue for icons
+        setColor(SchemeColor.TagColorBlueIconAlt, ColorFromHex(0x1976d2));      // Darker blue for icons
 
         // Banners (text: BackgroundText on the light ones, PureForeground on the strong ones)
-        addColor(SchemeColor.BannerRed, ColorFromHex(0xffcccc));
-        addColor(SchemeColor.BannerOrange, ColorFromHex(0xffd8a0));
-        addColor(SchemeColor.BannerGreen, ColorFromHex(0xbfe8bf));
-        addColor(SchemeColor.BannerGreenStrong, ColorFromHex(0x6abf69));
-        addColor(SchemeColor.BannerOrangeStrong, ColorFromHex(0xff9800));
-        addColor(SchemeColor.BannerYellow, ColorFromHex(0xfff0a0));
-        addColor(SchemeColor.BannerYellowStrong, ColorFromHex(0xd4b000));
-        addColor(SchemeColor.BannerGrey, ColorFromHex(0xc4c4c4));
-        addColor(SchemeColor.BannerGreyStrong, ColorFromHex(0x8a8a8a));
+        setColor(SchemeColor.BannerRed, ColorFromHex(0xffcccc));
+        setColor(SchemeColor.BannerOrange, ColorFromHex(0xffd8a0));
+        setColor(SchemeColor.BannerGreen, ColorFromHex(0xbfe8bf));
+        setColor(SchemeColor.BannerGreenStrong, ColorFromHex(0x6abf69));
+        setColor(SchemeColor.BannerOrangeStrong, ColorFromHex(0xff9800));
+        setColor(SchemeColor.BannerYellow, ColorFromHex(0xfff0a0));
+        setColor(SchemeColor.BannerYellowStrong, ColorFromHex(0xd4b000));
+        setColor(SchemeColor.BannerGrey, ColorFromHex(0xc4c4c4));
+        setColor(SchemeColor.BannerGreyStrong, ColorFromHex(0x8a8a8a));
 
         return colors;
     }
