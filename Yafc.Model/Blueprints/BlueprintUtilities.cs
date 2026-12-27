@@ -85,8 +85,8 @@ public static class BlueprintUtilities {
 
     private class PlacedEntity(RecipeRow recipe, int x, int y) {
         public RecipeRow Recipe { get; } = recipe;
-        public int X { get; } = x;
-        public int Y { get; } = y;
+        public int X { get; } = x; // Top-left X coordinate
+        public int Y { get; } = y; // Top-left Y coordinate
     }
 
     private class LayoutResult {
