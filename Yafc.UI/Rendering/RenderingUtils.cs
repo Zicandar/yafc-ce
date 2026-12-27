@@ -265,7 +265,7 @@ public static class RenderingUtils {
         // Green tag
         addColor(SchemeColor.TagColorGreen, ColorFromHex(0x0d261f));
         addColor(SchemeColor.TagColorGreenAlt, ColorFromHex(0x050f0c));
-        // Set(SchemeColor.TagColorGreenText, ColorFromHex(0x226355));
+        // addColor(SchemeColor.TagColorGreenText, ColorFromHex(0x226355));
         addColor(SchemeColor.TagColorGreenText, MutedGrey);
         addColor(SchemeColor.TagColorGreenTextFaint, ColorFromHex(0x0));
         addColor(SchemeColor.TagColorGreenIcon, ColorFromHex(0x66bb6a));        // Bright green for dark mode icons
@@ -274,7 +274,7 @@ public static class RenderingUtils {
         // Yellow tag
         addColor(SchemeColor.TagColorYellow, ColorFromHex(0x28260b));
         addColor(SchemeColor.TagColorYellowAlt, ColorFromHex(0x191807));
-        // Set(SchemeColor.TagColorYellowText, ColorFromHex(0x5b582a));
+        // addColor(SchemeColor.TagColorYellowText, ColorFromHex(0x5b582a));
         addColor(SchemeColor.TagColorYellowText, MutedGrey);
         addColor(SchemeColor.TagColorYellowTextFaint, ColorFromHex(0x0));
         addColor(SchemeColor.TagColorYellowIcon, ColorFromHex(0xffee58));       // Bright yellow for dark mode icons
@@ -283,7 +283,7 @@ public static class RenderingUtils {
         // Red tag
         addColor(SchemeColor.TagColorRed, ColorFromHex(0x270c0c));
         addColor(SchemeColor.TagColorRedAlt, ColorFromHex(0x190808));
-        // Set(SchemeColor.TagColorRedText, ColorFromHex(0x922626));
+        // addColor(SchemeColor.TagColorRedText, ColorFromHex(0x922626));
         addColor(SchemeColor.TagColorRedText, MutedGrey);
         addColor(SchemeColor.TagColorRedTextFaint, ColorFromHex(0x0));
         addColor(SchemeColor.TagColorRedIcon, ColorFromHex(0xef5350));          // Bright red for dark mode icons
@@ -292,7 +292,7 @@ public static class RenderingUtils {
         // Blue tag
         addColor(SchemeColor.TagColorBlue, ColorFromHex(0x0c0c27));
         addColor(SchemeColor.TagColorBlueAlt, ColorFromHex(0x080819));
-        // Set(SchemeColor.TagColorBlueText, ColorFromHex(0x2626ab));
+        // addColor(SchemeColor.TagColorBlueText, ColorFromHex(0x2626ab));
         addColor(SchemeColor.TagColorBlueText, MutedGrey);
         addColor(SchemeColor.TagColorBlueTextFaint, ColorFromHex(0x0));
         addColor(SchemeColor.TagColorBlueIcon, ColorFromHex(0x42a5f5));         // Bright blue for dark mode icons
